@@ -12,8 +12,8 @@ import sys
 
 LINE = (
     "By late 2027 Bitcoin likely trades above $75k not because agents "
-    "hype it, but because agents probably pay each other in sats for "
-    "compute \u2014 the invoice, not the hype, sets the price."
+    "hype it, but because agents probably settle a $1M compute bill in "
+    "sats \u2014 the invoice, not the hype, sets the price."
 )
 
 
