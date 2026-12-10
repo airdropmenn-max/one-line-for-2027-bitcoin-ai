@@ -8,9 +8,9 @@ Entry for the make.fun bounty [One Line for 2027: Bitcoin and AI](https://make.f
 
 ## The entry
 
-> By late 2027 Bitcoin likely trades above $75k not because agents hype it, but because agents probably settle a $1M compute bill in sats — the invoice, not the hype, sets the price.
+> By late 2027 Bitcoin likely trades above $75k not because agents hype it, but because agents probably pay each other their first $1M bill in sats — the invoice, not the hype, sets the price.
 
-(180 characters, one line.)
+(190 characters, one line.)
 
 ## The call
 
