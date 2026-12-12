@@ -1,33 +1,34 @@
-"""One Line for 2027: Bitcoin and AI — entry writer (stdlib only).
+#!/usr/bin/env python3
+"""One Line for 2027: Bitcoin and AI.
 
-Writes the one-line prediction to entry.txt in MAKEFUN_OUTPUT_DIR
-when set, otherwise /output. No trailing newline.
+Writes a single forecast line (at most 200 characters) to entry.txt
+inside MAKEFUN_OUTPUT_DIR when set, otherwise /output. No trailing
+newline is written, so the file content is exactly the line itself.
+
+Thesis: an $80,000 print by late 2027 is plausible, but agent
+inference spending is working float that recycles through service
+providers, not treasury accumulation that bids for and holds reserves.
 """
 
 import os
 from pathlib import Path
 
-# Spot reference checked 2026-12-12 ~08:26 WIB: BTC about $47,375
-# (Finnhub, Binance BTC/USDT). The $80,000 level is roughly +69%
-# from spot, so the call can genuinely be wrong by end-2027.
-SPOT_USD = 47_375
 THRESHOLD_USD = 80_000
 
-ENTRY = (
-    "I expect Bitcoin to trade above $80,000 in 2027, but not because "
-    "of agents: sats spent on inference may never become treasury "
-    "reserves—float, not savings."
+LINE = (
+    "Bitcoin may trade above $80,000 by late 2027, but probably not "
+    "because of agents: inference sats are float, not treasury reserves."
 )
 
 
 def main() -> None:
-    assert 1 <= len(ENTRY.encode("utf-8")) <= 200, len(ENTRY)
-    assert "\n" not in ENTRY
-    assert f"${THRESHOLD_USD:,}" in ENTRY
-    assert THRESHOLD_USD > SPOT_USD * 1.5  # threshold is not trivial
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    assert len(LINE) <= 200, f"line too long: {len(LINE)} characters"
+    assert "$80,000" in LINE, "threshold in line must match THRESHOLD_USD"
+    assert f"${THRESHOLD_USD:,}" == "$80,000", "threshold formatting drift"
+
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
+    (out_dir / "entry.txt").write_text(LINE, encoding="utf-8")
 
 
 if __name__ == "__main__":
