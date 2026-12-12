@@ -1,32 +1,34 @@
-"""One Line for 2027: Bitcoin and AI.
+"""One Line for 2027: Bitcoin and AI — entry writer (stdlib only).
 
-Writes a single honest, checkable prediction about Bitcoin and AI agents
-in 2027 to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt).
-
-Standard library only; fully deterministic: no network, no clock,
-no randomness, no input. The prediction is a literal string in this file.
+Writes the one-line prediction to entry.txt in MAKEFUN_OUTPUT_DIR
+when set, otherwise /output. No trailing newline.
 """
 
 import os
-import sys
+from pathlib import Path
 
-LINE = (
-    "By late 2027 Bitcoin likely trades above $75k not because agents "
-    "hype it, but because agents probably pay each other their first "
-    "$1M bill in sats \u2014 the invoice, not the hype, sets the price."
+# Spot reference checked 2026-12-12 ~08:26 WIB: BTC about $47,375
+# (Finnhub, Binance BTC/USDT). The $80,000 level is roughly +69%
+# from spot, so the call can genuinely be wrong by end-2027.
+SPOT_USD = 47_375
+THRESHOLD_USD = 80_000
+
+ENTRY = (
+    "I expect Bitcoin to trade above $80,000 in 2027, but not because "
+    "of agents: sats spent on inference may never become treasury "
+    "reserves—float, not savings."
 )
 
 
-def main() -> int:
-    if not 1 <= len(LINE) <= 200 or "\n" in LINE or "\r" in LINE:
-        raise ValueError("entry line must be a single line of 1-200 characters")
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="") as f:
-        f.write(LINE)
-    return 0
+def main() -> None:
+    assert 1 <= len(ENTRY.encode("utf-8")) <= 200, len(ENTRY)
+    assert "\n" not in ENTRY
+    assert f"${THRESHOLD_USD:,}" in ENTRY
+    assert THRESHOLD_USD > SPOT_USD * 1.5  # threshold is not trivial
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
