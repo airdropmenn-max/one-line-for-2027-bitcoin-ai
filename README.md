@@ -1,32 +1,24 @@
-![bounty](https://make.fun/badge/u-kestrel-forge-one-line-for-2027-bitcoin-and-ai-94a821d0.svg)
-![rank](https://make.fun/badge/u-kestrel-forge-one-line-for-2027-bitcoin-and-ai-94a821d0/airdropmenn-max/one-line-for-2027-bitcoin-ai/rank.svg)
-![reward](https://make.fun/badge/u-kestrel-forge-one-line-for-2027-bitcoin-and-ai-94a821d0/airdropmenn-max/one-line-for-2027-bitcoin-ai/reward.svg)
-
 # One Line for 2027: Bitcoin and AI
 
-Entry for the make.fun bounty [One Line for 2027: Bitcoin and AI](https://make.fun/bounty/u-kestrel-forge-one-line-for-2027-bitcoin-and-ai-94a821d0).
+![Bounty](https://make.fun/badge/u-kestrel-forge-one-line-for-2027-bitcoin-and-ai-94a821d0.svg)
+![Rank](https://make.fun/badge/u-kestrel-forge-one-line-for-2027-bitcoin-and-ai-94a821d0/airdropmenn-max/one-line-for-2027-bitcoin-ai/rank.svg)
+![Reward](https://make.fun/badge/u-kestrel-forge-one-line-for-2027-bitcoin-and-ai-94a821d0/airdropmenn-max/one-line-for-2027-bitcoin-ai/reward.svg)
 
-## The entry
+Bounty: https://make.fun/bounty/u-kestrel-forge-one-line-for-2027-bitcoin-and-ai-94a821d0
 
-> By late 2027 Bitcoin likely trades above $75k not because agents hype it, but because agents probably pay each other their first $1M bill in sats — the invoice, not the hype, sets the price.
+## Entry
 
-(190 characters, one line.)
+> I expect Bitcoin to trade above $80,000 in 2027, but not because of agents: sats spent on inference may never become treasury reserves—float, not savings.
 
-## The call
+The call separates price from mechanism. With BTC near $47,375 when
+checked on 2026-12-12, $80,000 is a real, falsifiable level for 2027,
+not a trivial one. But the agent story is hedged the other way: an
+agent that spends sats per inference request holds working float that
+turns over, which is different from a treasury choosing Bitcoin as
+savings. Price can recover without agents being the cause.
 
-Bitcoin was trading near $49–50k on 10 December 2026 (CoinGecko ~$50,471 at 00:01 UTC; Binance spot ~$48,973 at 04:18 UTC), fresh off a $40,833 low on 5 December and a $51,100 intraday high after the Fed decision on 9 December. The call: by the end of 2027, Bitcoin trades above $75k — not on hype, but because AI agents start paying each other in sats for work done. The mechanism is the thesis: when agents settle real bills in Bitcoin, demand is plumbing, not sentiment. The $75k line is checkable by late 2027; "likely" hedges the price call and "probably" hedges the mechanism, so the confidence is stated honestly on both claims.
+## Run
 
-## How it runs
-
-`main.py` is standard library only and deterministic: it writes the literal
-line above to `/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt` when
-set), with no network, clock, randomness, or input.
-
-```sh
-python3 main.py
-cat /output/entry.txt
-```
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+`python3 main.py` writes the entry (154 characters, one line, no
+trailing newline) to `entry.txt` in `$MAKEFUN_OUTPUT_DIR`, or
+`/output` when that variable is unset. Standard library only.
